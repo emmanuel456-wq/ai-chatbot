@@ -1,4 +1,5 @@
 const SimpleNeuralNetwork = require('./neural-network');
+const path = require('path');
 
 function normalize(value, min, max) {
     return (value - min) / (max - min);
@@ -45,7 +46,7 @@ for (let epoch = 0; epoch < 100; epoch++) {
     }
 }
 
-nn.save('./model/threat-model.json');
+nn.save(path.join(__dirname, 'threat-model.json'));
 console.log('Model saved as threat-model.json');
 
 // Test

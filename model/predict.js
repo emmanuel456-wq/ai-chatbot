@@ -1,10 +1,11 @@
 const SimpleNeuralNetwork = require('./neural-network');
+const path = require('path');
 
 function normalize(value, min, max) {
     return (value - min) / (max - min);
 }
 
-const nn = SimpleNeuralNetwork.load('./model/threat-model.json');
+const nn = SimpleNeuralNetwork.load(path.join(__dirname, 'threat-model.json'));
 
 function detectThreat(duration, size, port, protocol) {
     const input = [

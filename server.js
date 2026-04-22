@@ -2,9 +2,24 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const { detectThreat } = require('./model/predict');
+const fs = require('fs');
+const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// AUTO-TRAIN CHECK: Ensures the model exists before the server starts
+const modelPath = path.join(__dirname, 'model', 'threat-model.json');
+if (!fs.existsSync(modelPath)) {
+    console.log('AI Model not found. Starting automatic training...');
+    try {
+        // We require the training script and run it
+        require('./model/train.js');
+        console.log('Auto-training complete.');
+    } catch (err) {
+        console.error('Failed to auto-train model:', err);
+    }
+}
 
 app.use(cors());
 app.use(express.json());
